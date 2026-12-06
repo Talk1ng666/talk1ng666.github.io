@@ -1,5 +1,5 @@
-/* 动态背景：旋转螺旋涡流（参考 Steam 个人资料的红黑螺旋）。
-   纯 canvas、无依赖；标签页隐藏时暂停；系统开启"减少动态效果"时不启动。 */
+/* 动态背景：星云渐变 + 粒子网络。
+   纯 canvas，无依赖；标签页隐藏时暂停；系统开启"减少动态效果"时不启动。 */
 
 (function () {
   'use strict';
@@ -12,11 +12,11 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  /* 两条臂用两种色，靠中轴混合出红 → 橙的过渡 */
-  var ARM_COLORS = ['255, 62, 84', '255, 128, 74', '214, 40, 96'];
+  var TEAL = '78, 201, 176';
+  var BLUE = '88, 166, 255';
 
   var dpr = Math.min(2, window.devicePixelRatio || 1);
-  var W = 0, H = 0, cx = 0, cy = 0, maxR = 0;
+  var W = 0, H = 0, particles = [];
   var running = true, rafId = 0, last = 0, t = 0;
 
   function resize() {
@@ -27,9 +27,36 @@
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = W * 0.5;
-    cy = H * 0.44;
-    maxR = Math.hypot(W, H) * 0.62;
+    build();
+  }
+
+  function build() {
+    var count = W < 720 ? 26 : 54;
+    particles = [];
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: (Math.random() - 0.5) * 0.16,
+        r: Math.random() * 1.6 + 0.6
+      });
+    }
+  }
+
+  function nebula(x, y, rx, ry, color, alpha) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(rx, ry));
+    g.addColorStop(0, 'rgba(' + color + ',' + alpha + ')');
+    g.addColorStop(1, 'rgba(' + color + ',0)');
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, ry / Math.max(rx, ry));
+    ctx.translate(-x, -y);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(rx, ry), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
   function frame(now) {
@@ -41,45 +68,46 @@
 
     ctx.clearRect(0, 0, W, H);
 
-    /* 中心光晕，缓慢呼吸 */
-    var pulse = 0.10 + 0.03 * Math.sin(t * 0.6);
-    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * 0.62);
-    g.addColorStop(0, 'rgba(255, 62, 84,' + pulse.toFixed(3) + ')');
-    g.addColorStop(0.45, 'rgba(214, 40, 96,' + (pulse * 0.45).toFixed(3) + ')');
-    g.addColorStop(1, 'rgba(120, 10, 40, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    nebula(W * (0.22 + 0.05 * Math.sin(t * 0.13)), H * (0.18 + 0.04 * Math.cos(t * 0.11)), W * 0.55, H * 0.45, TEAL, 0.075);
+    nebula(W * (0.80 + 0.045 * Math.cos(t * 0.09)), H * (0.30 + 0.05 * Math.sin(t * 0.12)), W * 0.5, H * 0.42, BLUE, 0.065);
 
-    /* 螺旋臂 */
-    var small = W < 720;
-    var arms = 3;
-    var perArm = small ? 90 : 150;
-    var spin = t * 0.12;
+    var linkDist = W < 720 ? 96 : 132;
+    var i, j;
 
-    ctx.globalCompositeOperation = 'lighter';
+    for (i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx * (dt / 16);
+      p.y += p.vy * (dt / 16);
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+      if (p.y < -20) p.y = H + 20;
+      if (p.y > H + 20) p.y = -20;
+    }
 
-    for (var a = 0; a < arms; a++) {
-      var color = ARM_COLORS[a % ARM_COLORS.length];
-      var offset = (Math.PI * 2 / arms) * a;
-      for (var i = 0; i < perArm; i++) {
-        var k = i / perArm;
-        var theta = k * Math.PI * 5.2;
-        var r = 14 * Math.exp(0.115 * theta);
-        if (r > maxR) break;
-        var ang = theta + offset + spin;
-        var x = cx + Math.cos(ang) * r;
-        var y = cy + Math.sin(ang) * r * 0.86;
-        var falloff = 1 - r / maxR;
-        var alpha = falloff * falloff * 0.30;
-        var size = 0.8 + falloff * 2.1;
-        ctx.fillStyle = 'rgba(' + color + ',' + alpha.toFixed(3) + ')';
+    ctx.lineWidth = 1;
+    for (i = 0; i < particles.length; i++) {
+      for (j = i + 1; j < particles.length; j++) {
+        var a = particles[i], b = particles[j];
+        var dx = a.x - b.x, dy = a.y - b.y;
+        var d2 = dx * dx + dy * dy;
+        if (d2 > linkDist * linkDist) continue;
+        var alpha = (1 - Math.sqrt(d2) / linkDist) * 0.16;
+        ctx.strokeStyle = 'rgba(' + TEAL + ',' + alpha.toFixed(3) + ')';
         ctx.beginPath();
-        ctx.arc(x, y, size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
       }
     }
 
-    ctx.globalCompositeOperation = 'source-over';
+    for (i = 0; i < particles.length; i++) {
+      var q = particles[i];
+      ctx.fillStyle = 'rgba(' + TEAL + ',0.55)';
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     rafId = window.requestAnimationFrame(frame);
   }
 
