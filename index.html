@@ -7,6 +7,7 @@
 <meta name="description" content="田奥林，仲恺农业工程学院自动化专业，方向嵌入式电控（STM32）。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/effects.css">
 </head>
 <body>
 
@@ -120,30 +121,7 @@
   <p>© 2026 田奥林 · 纯 HTML/CSS，托管在 GitHub Pages</p>
 </footer>
 
-<script>
-document.querySelectorAll('a.copy').forEach(function (el) {
-  el.addEventListener('click', function (e) {
-    e.preventDefault();
-    var text = el.getAttribute('data-copy');
-    var label = el.getAttribute('data-label');
-    var done = function () {
-      el.textContent = '已复制 ✓';
-      setTimeout(function () { el.textContent = label; }, 1600);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, done);
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (err) {}
-      ta.remove();
-      done();
-    }
-  });
-});
-</script>
+<script src="assets/site.js" defer></script>
 
 </body>
 </html>
