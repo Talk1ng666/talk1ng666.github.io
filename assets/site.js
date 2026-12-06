@@ -89,6 +89,34 @@
     });
   });
 
+  /* ---------- 首屏打字机 ---------- */
+  if (!reduce) {
+    document.querySelectorAll('[data-type]').forEach(function (el) {
+      var full = el.getAttribute('data-type') || '';
+      if (!full) return;
+
+      var textNode = document.createTextNode('');
+      var caret = document.createElement('span');
+      caret.className = 'caret';
+      el.textContent = '';
+      el.appendChild(textNode);
+      el.appendChild(caret);
+
+      var i = 0;
+      var speed = 38;
+      setTimeout(function () {
+        var timer = setInterval(function () {
+          i += 1;
+          textNode.nodeValue = full.slice(0, i);
+          if (i >= full.length) {
+            clearInterval(timer);
+            caret.classList.add('done');
+          }
+        }, speed);
+      }, 320);
+    });
+  }
+
   /* ---------- 本机路径：点一下全选 ---------- */
   document.querySelectorAll('.paths code').forEach(function (code) {
     code.title = '点击全选';
