@@ -448,6 +448,113 @@ footer {
   color: #6e7681;
 }
 
+/* ---------- 时间轴（规划页） ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 26px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(88, 166, 255, .35), transparent);
+  border-radius: 2px;
+}
+
+.tl-item {
+  position: relative;
+  padding: 0 0 30px 0;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid #30363d;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.tl-item.done::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(78, 201, 176, .16);
+}
+
+.tl-item.now::before {
+  background: var(--bg);
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(88, 166, 255, .18);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(88, 166, 255, .14); }
+  50% { box-shadow: 0 0 0 9px rgba(88, 166, 255, .05); }
+}
+
+.tl-year {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: var(--fg-dim);
+  margin-bottom: 6px;
+}
+
+.tl-item.done .tl-year { color: var(--accent); }
+.tl-item.now .tl-year { color: var(--accent-2); }
+
+.tl-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.tl-item p {
+  margin: 0 0 12px;
+  color: var(--fg-dim);
+  font-size: 14.5px;
+  max-width: 62ch;
+}
+
+.tl-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tl-tags li {
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--fg-dim);
+}
+
+.tl-item.done .tl-tags li:first-child {
+  color: var(--accent);
+  border-color: rgba(78, 201, 176, .4);
+}
+
+.tl-item.now .tl-tags li:first-child {
+  color: var(--accent-2);
+  border-color: rgba(88, 166, 255, .4);
+}
+
 @media (max-width: 720px) {
   .hero { padding: 64px 0 48px; }
   .grid.two { grid-template-columns: 1fr; gap: 24px; }
