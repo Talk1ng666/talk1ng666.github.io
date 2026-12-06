@@ -251,6 +251,90 @@ h1, h2, .nav, .brand, .btn, .tag, .eyebrow,
 /* 正文、项目描述、联系信息仍然可选中复制 */
 p, .lede, .meta, .links, code { cursor: auto; }
 
+/* ---------- 角落看板娘 ---------- */
+.mascot {
+  position: fixed;
+  right: 24px;
+  bottom: 16px;
+  width: 138px;
+  z-index: 30;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mascot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 26px rgba(0, 0, 0, .55));
+  animation: mascotFloat 7s ease-in-out infinite;
+  transition: transform .35s cubic-bezier(.22, .61, .36, 1);
+}
+
+.mascot:hover img { transform: scale(1.04); }
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.mascot-bubble {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 12px;
+  max-width: 210px;
+  padding: 10px 13px;
+  background: rgba(22, 27, 34, .96);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--fg);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .9);
+}
+
+.mascot.talking .mascot-bubble {
+  opacity: 1;
+  transform: none;
+}
+
+.mascot-close {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(13, 17, 23, .85);
+  border: 1px solid var(--line);
+  color: var(--fg-dim);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s ease, color .2s ease;
+}
+
+.mascot:hover .mascot-close { opacity: 1; }
+.mascot-close:hover { color: var(--fg); }
+
+@media (max-width: 720px) {
+  .mascot { width: 96px; right: 12px; bottom: 12px; }
+  .mascot-bubble { max-width: 168px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot img { animation: none; }
+}
+
 /* ---------- 尊重系统"减少动态效果" ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
