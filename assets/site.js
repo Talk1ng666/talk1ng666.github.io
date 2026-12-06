@@ -154,6 +154,57 @@
     });
   });
 
+  /* ---------- 角落看板娘 ---------- */
+  if (localStorage.getItem('dsh-mascot') !== 'off') {
+    var mascot = document.createElement('div');
+    mascot.className = 'mascot';
+    mascot.innerHTML =
+      '<div class="mascot-bubble" role="status"></div>' +
+      '<img src="assets/mascot.webp" alt="看板娘" width="320" height="320" loading="lazy">' +
+      '<button class="mascot-close" type="button" aria-label="关闭看板娘">×</button>';
+    document.body.appendChild(mascot);
+
+    var bubble = mascot.querySelector('.mascot-bubble');
+    var closeBtn = mascot.querySelector('.mascot-close');
+    var img = mascot.querySelector('img');
+    var lines = [
+      '咖啡要凉了哦。',
+      '今天也把代码跑通了吗？',
+      'STM32 的寄存器，再翻一遍？',
+      '困了就去睡，别硬撑。',
+      '四级单词还没背吧？',
+      '写不出来就先画个流程图。'
+    ];
+    var idx = 0;
+    var hideTimer = 0;
+
+    function speak(text) {
+      bubble.textContent = text;
+      mascot.classList.add('talking');
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        mascot.classList.remove('talking');
+      }, 5000);
+    }
+
+    img.addEventListener('click', function () {
+      speak(lines[idx % lines.length]);
+      idx += 1;
+    });
+
+    closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      mascot.remove();
+      localStorage.setItem('dsh-mascot', 'off');
+    });
+
+    if (!reduce) {
+      window.setTimeout(function () {
+        speak('我是看板娘，点我一下试试。');
+      }, 4200);
+    }
+  }
+
   /* ---------- 时钟（只影响门户页） ---------- */
   var clock = document.getElementById('clock');
   var dateEl = document.getElementById('today-date');
