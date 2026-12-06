@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 · 田奥林</title>
+<meta name="description" content="田奥林，仲恺农业工程学院自动化专业，方向嵌入式电控（STM32）。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html">田奥林<span class="dot">.</span></a>
+  <nav>
+    <a href="#about">关于</a>
+    <a href="#work">项目</a>
+    <a href="#notes">进度</a>
+    <a href="#contact">联系</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="eyebrow">自动化 · 嵌入式电控</p>
+    <h1>让代码跑在<br><span class="accent">硬件</span>上。</h1>
+    <p class="lede">
+      我是田奥林，仲恺农业工程学院自动化专业 2026 级。
+      现在在学 STM32，从寄存器点灯开始，一步步把电路和代码接起来。
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="#work">看项目</a>
+      <a class="btn" href="https://github.com/Talk1ng666" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2><span class="num">01</span> 关于</h2>
+    <div class="grid two">
+      <div>
+        <p>大一，自动化专业，方向是嵌入式电控：STM32 单片机 → 电机控制 → 电赛控制类。</p>
+        <p>相信一件事：能编译、能烧录、能观察到现象，才算真的学会。所以我的项目都很小，但每一个都跑通过。</p>
+      </div>
+      <ul class="facts">
+        <li><span>学校</span>仲恺农业工程学院</li>
+        <li><span>专业</span>自动化（2026 级）</li>
+        <li><span>方向</span>嵌入式电控 / STM32</li>
+        <li><span>工具</span>Keil MDK · VS Code · Git</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <h2><span class="num">02</span> 项目</h2>
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top">
+          <h3>STM32 最小系统板 · 点亮 LED</h3>
+          <span class="tag">STM32F103</span>
+        </div>
+        <p>从空工程开始手点建工程，用标准库和寄存器两种写法点亮板载 LED。AC6 编译 0 error，F8 下载后观察现象。</p>
+        <p class="meta">Keil MDK 5.43 · StdPeriph 3.5.0 · 2026.11</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>按键输入与 SysTick 延时</h3>
+          <span class="tag">输入</span>
+        </div>
+        <p>用 SysTick 做毫秒级延时模块，实现按键扫描与消抖，按键按下翻转 LED 状态。</p>
+        <p class="meta">工程 02_Input · Delay 模块 · 2026.11</p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>C 语言数据结构练习</h3>
+          <span class="tag">C</span>
+        </div>
+        <p>顺序栈、环形队列、单链表的基础操作全部手写并跑通，包括建表、插入、删除、遍历。</p>
+        <p class="meta">gcc · VS Code · 2026.10–11</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="notes" class="section">
+    <h2><span class="num">03</span> 进度</h2>
+    <ul class="log">
+      <li><time>2026.12</time><span>接通 Notion 作为长期记忆，开始用「每日记录」跟踪学习进度。</span></li>
+      <li><time>2026.11</time><span>完成 STM32 点灯、按键输入；C 考核（数据结构）通过。</span></li>
+      <li><time>2026.10</time><span>开始在 VS Code 里系统刷 C 语言，建立错题本。</span></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section">
+    <h2><span class="num">04</span> 联系</h2>
+    <p>目前只留一个入口。想聊嵌入式、电赛或者交换学习资料，直接来 GitHub。</p>
+    <ul class="links">
+      <li><a href="https://github.com/Talk1ng666" target="_blank" rel="noopener">GitHub · Talk1ng666</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 田奥林 · 纯 HTML/CSS，托管在 GitHub Pages</p>
+</footer>
+
+</body>
+</html>
