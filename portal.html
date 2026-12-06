@@ -7,6 +7,7 @@
 <meta name="description" content="田奥林的个人门户：快捷入口、四条主线进度、今日重点。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/effects.css">
 </head>
 <body>
 
@@ -135,40 +136,7 @@
   <p>© 2026 田奥林 · 纯 HTML/CSS/JS，托管在 GitHub Pages</p>
 </footer>
 
-<script>
-(function () {
-  var now = new Date();
-  var days = ['周日','周一','周二','周三','周四','周五','周六'];
-  var h = now.getHours();
-  var greeting = h < 6 ? '还没睡' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : h < 23 ? '晚上好' : '该收工了';
-
-  var h1 = document.querySelector('.portal-hero h1');
-  if (h1) h1.innerHTML = greeting + '，<span class="accent">田奥林</span>。';
-
-  var clock = document.getElementById('clock');
-  if (clock) {
-    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-    clock.textContent = now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate()) +
-      ' ' + days[now.getDay()] + ' ' + pad(h) + ':' + pad(now.getMinutes());
-  }
-
-  var dateEl = document.getElementById('today-date');
-  if (dateEl) {
-    dateEl.textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · ' + days[now.getDay()];
-  }
-
-  document.querySelectorAll('.paths code').forEach(function (code) {
-    code.title = '点击全选';
-    code.addEventListener('click', function () {
-      var r = document.createRange();
-      r.selectNodeContents(code);
-      var s = window.getSelection();
-      s.removeAllRanges();
-      s.addRange(r);
-    });
-  });
-})();
-</script>
+<script src="assets/site.js" defer></script>
 
 </body>
 </html>
