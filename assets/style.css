@@ -4,8 +4,10 @@
   --line: #232b36;
   --fg: #e6edf3;
   --fg-dim: #8b949e;
-  --accent: #4ec9b0;
-  --accent-2: #58a6ff;
+  --accent: #ff4d6d;
+  --accent-2: #ff9f5a;
+  --glow: 255, 77, 109;
+  --glow-2: 255, 159, 90;
   --radius: 14px;
   --max: 960px;
 }
@@ -474,7 +476,7 @@ footer {
 }
 
 .stat:hover {
-  border-color: rgba(78, 201, 176, .35);
+  border-color: rgba(var(--glow), .35);
   transform: translateY(-2px);
 }
 
@@ -484,7 +486,7 @@ footer {
   line-height: 1;
   letter-spacing: -.03em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #f2f8f6, #9fd4c9);
+  background: linear-gradient(180deg, #fff3f4, #ff9aac);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -518,7 +520,7 @@ footer {
   top: 6px;
   bottom: 6px;
   width: 2px;
-  background: linear-gradient(180deg, var(--accent), rgba(88, 166, 255, .35), transparent);
+  background: linear-gradient(180deg, var(--accent), rgba(var(--glow-2), .35), transparent);
   border-radius: 2px;
 }
 
@@ -543,19 +545,19 @@ footer {
 .tl-item.done::before {
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(78, 201, 176, .16);
+  box-shadow: 0 0 0 4px rgba(var(--glow), .16);
 }
 
 .tl-item.now::before {
   background: var(--bg);
   border-color: var(--accent-2);
-  box-shadow: 0 0 0 4px rgba(88, 166, 255, .18);
+  box-shadow: 0 0 0 4px rgba(var(--glow-2), .18);
   animation: pulseDot 2.4s ease-in-out infinite;
 }
 
 @keyframes pulseDot {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(88, 166, 255, .14); }
-  50% { box-shadow: 0 0 0 9px rgba(88, 166, 255, .05); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(var(--glow-2), .14); }
+  50% { box-shadow: 0 0 0 9px rgba(var(--glow-2), .05); }
 }
 
 .tl-year {
@@ -601,12 +603,12 @@ footer {
 
 .tl-item.done .tl-tags li:first-child {
   color: var(--accent);
-  border-color: rgba(78, 201, 176, .4);
+  border-color: rgba(var(--glow), .4);
 }
 
 .tl-item.now .tl-tags li:first-child {
   color: var(--accent-2);
-  border-color: rgba(88, 166, 255, .4);
+  border-color: rgba(var(--glow-2), .4);
 }
 
 @media (max-width: 720px) {
