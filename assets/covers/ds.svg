@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="C 语言数据结构">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1016"/>
+      <stop offset="1" stop-color="#121a24"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <ellipse cx="400" cy="250" rx="330" ry="150" fill="url(#glow3)"/>
+  <g font-family="Consolas, monospace" font-size="18" fill="#7ff0d8" text-anchor="middle">
+    <rect x="80" y="210" width="120" height="80" rx="10" fill="#0f1a24" stroke="#3b5566" stroke-width="2"/>
+    <text x="140" y="248">1</text><text x="140" y="272" fill="#5d7183" font-size="13">data</text>
+    <rect x="340" y="210" width="120" height="80" rx="10" fill="#0f1a24" stroke="#3b5566" stroke-width="2"/>
+    <text x="400" y="248">2</text><text x="400" y="272" fill="#5d7183" font-size="13">data</text>
+    <rect x="600" y="210" width="120" height="80" rx="10" fill="#0f1a24" stroke="#4ec9b0" stroke-width="2"/>
+    <text x="660" y="248">3</text><text x="660" y="272" fill="#5d7183" font-size="13">data</text>
+  </g>
+  <g stroke="#4a7d96" stroke-width="3" fill="none" marker-end="url(#a3)">
+    <defs>
+      <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0l10 5-10 5z" fill="#4a7d96"/>
+      </marker>
+    </defs>
+    <path d="M200 250h134"/>
+    <path d="M460 250h134"/>
+  </g>
+  <g stroke="#33475a" stroke-width="2" stroke-dasharray="6 8">
+    <path d="M140 290v60h520v-60"/>
+  </g>
+  <text x="400" y="392" text-anchor="middle" font-family="Consolas, monospace" font-size="16" fill="#3f5364">next → next → NULL</text>
+  <text x="80" y="100" font-family="Consolas, monospace" font-size="17" fill="#5d7183">typedef struct Node {</text>
+  <text x="80" y="128" font-family="Consolas, monospace" font-size="17" fill="#3f5364">  int data;  struct Node *next;</text>
+  <text x="80" y="156" font-family="Consolas, monospace" font-size="17" fill="#5d7183">} Node;</text>
+</svg>
