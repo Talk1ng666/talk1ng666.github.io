@@ -225,6 +225,18 @@ body::after {
   transition: opacity .5s ease .25s;
 }
 
+/* ---------- 非内容文字不显示文本光标 ---------- */
+h1, h2, .nav, .brand, .btn, .tag, .eyebrow,
+.stat-num, .stat-unit, .tl-year, .tl-tags li,
+.card-top h3, .portal-card h3, .track h3 {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+/* 正文、项目描述、联系信息仍然可选中复制 */
+p, .lede, .meta, .links, code { cursor: auto; }
+
 /* ---------- 尊重系统"减少动态效果" ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
