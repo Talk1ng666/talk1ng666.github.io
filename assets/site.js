@@ -205,6 +205,25 @@
     }
   }
 
+  /* ---------- 点击涟漪 ---------- */
+  if (!reduce) {
+    document.querySelectorAll('.card, .portal-card, .track, .stat, .btn').forEach(function (el) {
+      if (window.getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      el.addEventListener('pointerdown', function (e) {
+        var rect = el.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.7;
+        var span = document.createElement('span');
+        span.className = 'ripple';
+        span.style.width = size + 'px';
+        span.style.height = size + 'px';
+        span.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        span.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        el.appendChild(span);
+        window.setTimeout(function () { span.remove(); }, 700);
+      });
+    });
+  }
+
   /* ---------- 时钟（只影响门户页） ---------- */
   var clock = document.getElementById('clock');
   var dateEl = document.getElementById('today-date');
