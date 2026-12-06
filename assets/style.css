@@ -276,6 +276,15 @@ main {
 
 .links a:hover { border-color: var(--accent-2); }
 
+.links a .sub {
+  margin-left: 8px;
+  font-size: 11.5px;
+  letter-spacing: .02em;
+  color: var(--fg-dim);
+}
+
+.links a:hover .sub { color: var(--fg); }
+
 footer {
   max-width: var(--max);
   margin: 0 auto;
