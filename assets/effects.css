@@ -1,0 +1,183 @@
+/* ============================================================
+   视觉增强层：渐变光斑 / 视差光晕 / 滚动揭示 / 卡片聚光
+   全部使用 transform 与 opacity，不改布局，不影响加载性能
+   ============================================================ */
+
+/* ---------- 背景环境光 ---------- */
+body {
+  position: relative;
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(78, 201, 176, 0.10), transparent 62%),
+    radial-gradient(760px 460px at 88% 4%, rgba(88, 166, 255, 0.09), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(88, 166, 255, 0.06), transparent 65%);
+  background-attachment: fixed;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+
+.nav, main, footer { position: relative; z-index: 1; }
+
+/* ---------- 顶部滚动进度 ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  z-index: 50;
+  will-change: transform;
+}
+
+/* ---------- 导航滚动后上背景 ---------- */
+.nav { border-bottom: 1px solid transparent; transition: background .3s ease, border-color .3s ease; }
+.nav.scrolled {
+  background: rgba(13, 17, 23, 0.86);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ---------- 渐变文字流动 ---------- */
+.hero h1 .accent {
+  background-image: linear-gradient(96deg, var(--accent), var(--accent-2), var(--accent));
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 9s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- 按钮扫光 ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -140%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-18deg);
+  transition: left .65s cubic-bezier(.22, .61, .36, 1);
+}
+
+.btn.primary:hover::after { left: 160%; }
+
+/* ---------- 卡片：聚光跟随鼠标 ---------- */
+.card,
+.portal-card,
+.track {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.card::before,
+.portal-card::before,
+.track::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 0%), rgba(78, 201, 176, .16), transparent 68%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.card:hover::before,
+.portal-card:hover::before,
+.track:hover::before { opacity: 1; }
+
+.card:hover,
+.portal-card:hover,
+.track:hover {
+  border-color: rgba(78, 201, 176, .38);
+  box-shadow: 0 18px 40px -24px rgba(78, 201, 176, .45);
+}
+
+/* ---------- 进度点：入场生长 ---------- */
+.dots i {
+  transform-origin: left center;
+  transform: scaleX(0.25);
+  animation: dotsIn .55s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+.dots i:nth-child(1) { animation-delay: .04s; }
+.dots i:nth-child(2) { animation-delay: .10s; }
+.dots i:nth-child(3) { animation-delay: .16s; }
+.dots i:nth-child(4) { animation-delay: .22s; }
+.dots i:nth-child(5) { animation-delay: .28s; }
+
+@keyframes dotsIn { to { transform: scaleX(1); } }
+
+/* ---------- 滚动揭示 ---------- */
+.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .72s cubic-bezier(.22, .61, .36, 1), transform .72s cubic-bezier(.22, .61, .36, 1);
+  will-change: opacity, transform;
+}
+
+.js-anim .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- 英雄区光晕 ---------- */
+.hero { position: relative; }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: -40px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(78, 201, 176, .16), transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: -1;
+  animation: floaty 14s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(30px, 18px, 0) scale(1.08); }
+}
+
+/* ---------- 尊重系统"减少动态效果" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .js-anim .reveal { opacity: 1; transform: none; }
+}
