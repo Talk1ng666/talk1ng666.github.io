@@ -12,8 +12,8 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  var TEAL = '78, 201, 176';
-  var BLUE = '88, 166, 255';
+  var TEAL = '13, 148, 136';
+  var BLUE = '37, 99, 235';
 
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   var W = 0, H = 0, particles = [];
