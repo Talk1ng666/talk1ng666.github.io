@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>田奥林 · 门户</title>
+<meta name="description" content="田奥林的个人门户：快捷入口、四条主线进度、今日重点。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html">田奥林<span class="dot">.</span></a>
+  <nav>
+    <a href="#quick">入口</a>
+    <a href="#tracks">主线</a>
+    <a href="#today">今日</a>
+    <a href="index.html">关于我</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero portal-hero">
+    <p class="eyebrow" id="clock">正在读取时间…</p>
+    <h1>早上好，<span class="accent">田奥林</span>。</h1>
+    <p class="lede" id="status-line">今天先做那件最不想做的事。</p>
+    <div class="actions">
+      <a class="btn primary" href="#quick">快捷入口</a>
+      <a class="btn" href="https://app.notion.com/p/DSH-42e117b383ff806cb5a0d984d1df0e31" target="_blank" rel="noopener">Notion 中枢</a>
+    </div>
+  </section>
+
+  <section id="quick" class="section">
+    <h2><span class="num">01</span> 快捷入口</h2>
+
+    <p class="group-label">在线</p>
+    <div class="portal-grid">
+      <a class="portal-card" href="https://github.com/Talk1ng666" target="_blank" rel="noopener">
+        <span class="pc-icon">⌥</span>
+        <h3>GitHub</h3>
+        <p>代码与仓库</p>
+      </a>
+      <a class="portal-card" href="https://github.com/Talk1ng666/C-Practice" target="_blank" rel="noopener">
+        <span class="pc-icon">C</span>
+        <h3>C-Practice</h3>
+        <p>C 语言练习仓库</p>
+      </a>
+      <a class="portal-card" href="https://app.notion.com/p/DSH-42e117b383ff806cb5a0d984d1df0e31" target="_blank" rel="noopener">
+        <span class="pc-icon">🧠</span>
+        <h3>Notion 中枢</h3>
+        <p>记忆 · 进度 · 每日记录</p>
+      </a>
+      <a class="portal-card" href="https://github.com/education" target="_blank" rel="noopener">
+        <span class="pc-icon">🎓</span>
+        <h3>GitHub 学生包</h3>
+        <p>Copilot · 权益</p>
+      </a>
+    </div>
+
+    <p class="group-label">本机（点路径可全选复制）</p>
+    <ul class="paths">
+      <li><span>STM32 工程</span><code>D:\stm32\STM32Project</code></li>
+      <li><span>C 练习</span><code>D:\TianAolin\Desktop\C-Practice</code></li>
+      <li><span>学习资料</span><code>D:\TianAolin\Desktop\资料</code></li>
+      <li><span>每周作战表</span><code>D:\TianAolin\Desktop\资料\每周作战表.pdf</code></li>
+    </ul>
+  </section>
+
+  <section id="tracks" class="section">
+    <h2><span class="num">02</span> 四条主线</h2>
+    <div class="tracks">
+
+      <article class="track">
+        <div class="track-head">
+          <h3>STM32 · 电控</h3>
+          <span class="tag">本周重点</span>
+        </div>
+        <p class="track-now">下一步：流水灯（八灯版）</p>
+        <div class="dots">
+          <i class="on" title="点灯"></i><i class="on" title="蜂鸣器"></i><i class="on" title="按键"></i><i title="流水灯"></i><i title="串口"></i>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track-head"><h3>英语四级</h3><span class="tag">每天 25 min</span></div>
+        <p class="track-now">2027-06 首考 · 55 词/天</p>
+        <div class="dots">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track-head"><h3>奖学金</h3><span class="tag">2027-09</span></div>
+        <p class="track-now">守住不挂科，四级 + 计算机二级</p>
+        <div class="dots">
+          <i class="on"></i><i></i><i></i><i></i><i></i>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track-head"><h3>时间轴</h3><span class="tag">三个窗口</span></div>
+        <p class="track-now">2027 电赛 → 2028 实习 → 2029 初试</p>
+        <div class="dots">
+          <i class="on"></i><i></i><i></i><i></i><i></i>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="today" class="section">
+    <h2><span class="num">03</span> 今日</h2>
+    <div class="today">
+      <div class="today-row">
+        <span class="t-label">日期</span>
+        <span id="today-date">—</span>
+      </div>
+      <div class="today-row">
+        <span class="t-label">第一件事</span>
+        <span>回收站还原 C-Practice，确认六个子目录都在</span>
+      </div>
+      <div class="today-row">
+        <span class="t-label">铁律</span>
+        <span>23:00 收工 · 课程优先 · 每周一个可见产出</span>
+      </div>
+    </div>
+    <p class="hint">这块每周改一次就行，别当任务清单用。</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 田奥林 · 纯 HTML/CSS/JS，托管在 GitHub Pages</p>
+</footer>
+
+<script>
+(function () {
+  var now = new Date();
+  var days = ['周日','周一','周二','周三','周四','周五','周六'];
+  var h = now.getHours();
+  var greeting = h < 6 ? '还没睡' : h < 11 ? '早上好' : h < 14 ? '中午好' : h < 18 ? '下午好' : h < 23 ? '晚上好' : '该收工了';
+
+  var h1 = document.querySelector('.portal-hero h1');
+  if (h1) h1.innerHTML = greeting + '，<span class="accent">田奥林</span>。';
+
+  var clock = document.getElementById('clock');
+  if (clock) {
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    clock.textContent = now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate()) +
+      ' ' + days[now.getDay()] + ' ' + pad(h) + ':' + pad(now.getMinutes());
+  }
+
+  var dateEl = document.getElementById('today-date');
+  if (dateEl) {
+    dateEl.textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · ' + days[now.getDay()];
+  }
+
+  document.querySelectorAll('.paths code').forEach(function (code) {
+    code.title = '点击全选';
+    code.addEventListener('click', function () {
+      var r = document.createRange();
+      r.selectNodeContents(code);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
