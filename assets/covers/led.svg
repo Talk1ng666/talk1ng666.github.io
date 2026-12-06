@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="STM32 点灯示意">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1016"/>
+      <stop offset="1" stop-color="#101b22"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4ec9b0" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#4ec9b0" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4ec9b0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1e2a33" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <rect width="800" height="500" fill="url(#grid1)" opacity="0.7"/>
+  <circle cx="520" cy="215" r="150" fill="url(#glow1)"/>
+  <rect x="250" y="140" width="300" height="220" rx="14" fill="#0e1620" stroke="#2b3a46" stroke-width="2"/>
+  <rect x="300" y="190" width="120" height="120" rx="8" fill="#131f2a" stroke="#33475a" stroke-width="2"/>
+  <text x="360" y="262" text-anchor="middle" font-family="Consolas, monospace" font-size="26" fill="#4ec9b0">C8T6</text>
+  <g stroke="#3a5061" stroke-width="3" stroke-linecap="round">
+    <path d="M250 170h-34M250 200h-34M250 230h-34M250 260h-34M250 290h-34M250 320h-34"/>
+    <path d="M550 170h34M550 200h34M550 230h34M550 260h34M550 290h34M550 320h34"/>
+  </g>
+  <circle cx="520" cy="215" r="22" fill="#4ec9b0" opacity="0.22"/>
+  <circle cx="520" cy="215" r="11" fill="#7ff0d8"/>
+  <circle cx="520" cy="215" r="5" fill="#dcfff7"/>
+  <text x="250" y="405" font-family="Consolas, monospace" font-size="17" fill="#5d7183">GPIOA-&gt;ODR |= 0x0001;</text>
+  <text x="250" y="432" font-family="Consolas, monospace" font-size="17" fill="#3f5364">// 第一位点亮</text>
+</svg>
