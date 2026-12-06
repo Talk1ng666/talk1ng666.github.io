@@ -395,6 +395,97 @@ a.copy,
   .mascot img { animation: none; }
 }
 
+/* ============================================================
+   浅色主题（覆盖默认的深色）
+   ============================================================ */
+:root {
+  --bg: #f6f8fa;
+  --bg-soft: #ffffff;
+  --line: #e2e8f0;
+  --fg: #0f172a;
+  --fg-dim: #5b6b7c;
+  --accent: #0d9488;
+  --accent-2: #2563eb;
+}
+
+body {
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(13, 148, 136, .10), transparent 62%),
+    radial-gradient(760px 460px at 88% 4%, rgba(37, 99, 235, .08), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(37, 99, 235, .05), transparent 65%);
+  background-attachment: fixed;
+}
+
+body::after {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, .045) 1px, transparent 1px);
+}
+
+.nav.scrolled {
+  background: rgba(246, 248, 250, .9);
+  border-bottom-color: var(--line);
+}
+
+.btn.primary { color: #ffffff; }
+
+.card,
+.portal-card,
+.track,
+.stat {
+  background: rgba(255, 255, 255, .78);
+  border-color: rgba(15, 23, 42, .08);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.card:hover,
+.portal-card:hover,
+.track:hover,
+.stat:hover {
+  background: #ffffff;
+  border-color: rgba(13, 148, 136, .38);
+  box-shadow: 0 14px 32px -22px rgba(15, 23, 42, .35);
+}
+
+.card-media { background: #eef2f6; }
+
+.card-media::after {
+  background: linear-gradient(180deg, transparent 45%, rgba(246, 248, 250, .55) 78%, var(--bg) 100%);
+}
+
+.pc-icon {
+  background: #eef2f6;
+  border-color: var(--line);
+}
+
+.stat-num {
+  background: linear-gradient(180deg, #0f172a, #0d9488);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mascot img {
+  filter: drop-shadow(0 10px 24px rgba(15, 23, 42, .22));
+}
+
+.mascot-bubble {
+  background: rgba(255, 255, 255, .98);
+  border-color: var(--line);
+  color: var(--fg);
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, .35);
+}
+
+.mascot-close {
+  background: rgba(255, 255, 255, .95);
+  border-color: var(--line);
+  color: var(--fg-dim);
+}
+
+.tl-item.done::before {
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, .16);
+}
+
 /* ---------- 尊重系统"减少动态效果" ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
