@@ -251,6 +251,59 @@ h1, h2, .nav, .brand, .btn, .tag, .eyebrow,
 /* 正文、项目描述、联系信息仍然可选中复制 */
 p, .lede, .meta, .links, code { cursor: auto; }
 
+/* ---------- 卡片融入背景 ---------- */
+.card,
+.portal-card,
+.track,
+.stat {
+  background: rgba(255, 255, 255, .018);
+  border-color: rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  transition: background .28s ease, border-color .28s ease, transform .28s ease, box-shadow .28s ease;
+}
+
+.card:hover,
+.portal-card:hover,
+.track:hover,
+.stat:hover {
+  background: rgba(255, 255, 255, .038);
+  border-color: rgba(78, 201, 176, .34);
+}
+
+/* 封面：下缘化进背景，不再像一块贴图 */
+.card-media {
+  border-bottom: 0;
+}
+
+.card-media::after {
+  background: linear-gradient(180deg, transparent 38%, rgba(13, 17, 23, .55) 74%, var(--bg) 100%);
+}
+
+.card-body { padding-top: 16px; }
+
+/* 按下反馈 */
+.card:active,
+.portal-card:active,
+.track:active,
+.stat:active {
+  transform: scale(.992);
+}
+
+/* 点击涟漪 */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  background: radial-gradient(circle, rgba(78, 201, 176, .38), rgba(78, 201, 176, .06) 55%, transparent 72%);
+  animation: rippleOut .62s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+@keyframes rippleOut {
+  to { transform: scale(1); opacity: 0; }
+}
+
 /* ---------- 角落看板娘 ---------- */
 .mascot {
   position: fixed;
