@@ -239,17 +239,27 @@ body::after {
 body::after { z-index: 1; }
 .nav, main, footer { z-index: 2; }
 
-/* ---------- 非内容文字不显示文本光标 ---------- */
-h1, h2, .nav, .brand, .btn, .tag, .eyebrow,
-.stat-num, .stat-unit, .tl-year, .tl-tags li,
-.card-top h3, .portal-card h3, .track h3 {
-  -webkit-user-select: none;
-  user-select: none;
+/* ---------- 光标：全站默认箭头，只有可点的才变手型 ---------- */
+body,
+p,
+span,
+li,
+code,
+h1, h2, h3,
+.lede,
+.meta,
+.facts {
   cursor: default;
 }
 
-/* 正文、项目描述、联系信息仍然可选中复制 */
-p, .lede, .meta, .links, code { cursor: auto; }
+a,
+button,
+.btn,
+.mascot img,
+a.copy,
+.links a {
+  cursor: pointer;
+}
 
 /* ---------- 卡片融入背景 ---------- */
 .card,
