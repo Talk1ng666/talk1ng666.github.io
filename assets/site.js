@@ -89,6 +89,31 @@
     });
   });
 
+  /* ---------- 数字滚动 ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  if (!reduce && counters.length && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        cio.unobserve(el);
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        var t0 = 0;
+        var dur = 900;
+        var frame = function (now) {
+          if (!t0) t0 = now;
+          var p = Math.min(1, (now - t0) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if (p < 1) window.requestAnimationFrame(frame);
+        };
+        window.requestAnimationFrame(frame);
+      });
+    }, { threshold: 0.4 });
+
+    counters.forEach(function (c) { cio.observe(c); });
+  }
+
   /* ---------- 首屏打字机 ---------- */
   if (!reduce) {
     document.querySelectorAll('[data-type]').forEach(function (el) {
