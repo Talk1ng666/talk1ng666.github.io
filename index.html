@@ -96,17 +96,53 @@
 
   <section id="contact" class="section">
     <h2><span class="num">04</span> 联系</h2>
-    <p>目前只留一个入口。想聊嵌入式、电赛或者交换学习资料，直接来 GitHub。</p>
+    <p>想聊嵌入式、电赛，或者交换学习资料，从下面任一入口找我都行。</p>
     <ul class="links">
       <li><a href="https://github.com/Talk1ng666" target="_blank" rel="noopener">GitHub · Talk1ng666</a></li>
+      <li><a href="steam://friends/add/1018217564">Steam · 好友代码 1018217564</a></li>
+      <li><a class="copy" href="#contact" data-copy="3145457804@qq.com" data-label="邮箱 · 3145457804 [at] qq.com">邮箱 · 3145457804 [at] qq.com</a></li>
     </ul>
+
+    <!--
+      加社交媒体：照下面格式复制一行，把 href 和文字换掉即可。
+      <li><a href="https://space.bilibili.com/你的UID" target="_blank" rel="noopener">Bilibili · 你的名字</a></li>
+      <li><a href="https://www.zhihu.com/people/你的ID" target="_blank" rel="noopener">知乎 · 你的名字</a></li>
+      <li><a href="https://www.xiaohongshu.com/user/profile/你的ID" target="_blank" rel="noopener">小红书 · 你的名字</a></li>
+      <li><a href="https://x.com/你的ID" target="_blank" rel="noopener">X · @你的ID</a></li>
+    -->
   </section>
+
 
 </main>
 
 <footer>
   <p>© 2026 田奥林 · 纯 HTML/CSS，托管在 GitHub Pages</p>
 </footer>
+
+<script>
+document.querySelectorAll('a.copy').forEach(function (el) {
+  el.addEventListener('click', function (e) {
+    e.preventDefault();
+    var text = el.getAttribute('data-copy');
+    var label = el.getAttribute('data-label');
+    var done = function () {
+      el.textContent = '已复制 ✓';
+      setTimeout(function () { el.textContent = label; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      ta.remove();
+      done();
+    }
+  });
+});
+</script>
 
 </body>
 </html>
