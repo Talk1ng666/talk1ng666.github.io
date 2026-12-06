@@ -239,16 +239,10 @@ body::after {
 body::after { z-index: 1; }
 .nav, main, footer { z-index: 2; }
 
-/* ---------- 光标：全站默认箭头，只有可点的才变手型 ---------- */
+/* ---------- 光标：全站箭头，只有可点的才变手型 ---------- */
+html,
 body,
-p,
-span,
-li,
-code,
-h1, h2, h3,
-.lede,
-.meta,
-.facts {
+* {
   cursor: default;
 }
 
@@ -256,8 +250,11 @@ a,
 button,
 .btn,
 .mascot img,
+.mascot-close,
 a.copy,
-.links a {
+.links a,
+.paths code,
+.portal-card {
   cursor: pointer;
 }
 
