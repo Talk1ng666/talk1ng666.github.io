@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资源 · 田奥林</title>
+<meta name="description" content="STM32 入门时整理的建工程步骤、常用模块和踩过的坑。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/effects.css?v=5">
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="index.html">田奥林<span class="dot">.</span></a>
+  <nav>
+    <a href="index.html#about">关于</a>
+    <a href="index.html#work">项目</a>
+    <a href="plan.html">规划</a>
+    <a href="res.html">资源</a>
+    <a href="index.html#contact">联系</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="eyebrow">资源 · STM32 入门</p>
+    <h1>整理过的<br><span class="accent">几份东西</span>。</h1>
+    <p class="lede">
+      学 STM32 时写的建工程步骤、修好的模块、踩过的坑。直接下，不用注册。
+    </p>
+  </section>
+
+  <section class="section">
+    <h2><span class="num">01</span> 环境与建工程</h2>
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><h3>STM32 建工程操作卡</h3><span class="tag">PDF · 508 KB</span></div>
+        <p>从空目录到能编译下载的完整手点步骤：Keil 5.43 + 标准库 3.5.0 + AC6 配置，含器件包、时钟、下载算法。</p>
+        <ul class="links">
+          <li><a href="files/stm32-keil-guide.pdf" download>下载 PDF</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><h3>new-project.cmd</h3><span class="tag">批处理 · 0.5 KB</span></div>
+        <p>放进模板目录后双击，自动克隆一份新工程（56 个文件，main.c 可直接编译）。省掉每次手点建工程。</p>
+        <ul class="links">
+          <li><a href="files/new-project.cmd" download>下载脚本</a></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><span class="num">02</span> 常用模块</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="card-top"><h3>Delay 模块（SysTick）</h3><span class="tag">C · 0.9 KB</span></div>
+        <p>基于 SysTick 的毫秒级延时，提供 <code>Delay_us()</code> / <code>Delay_ms()</code> / <code>Delay_s()</code>。加进工程后不用再写 <code>while(n--)</code> 那种空转。</p>
+        <ul class="links">
+          <li><a href="files/Delay.c" download>Delay.c</a></li>
+          <li><a href="files/Delay.h" download>Delay.h</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><span class="num">03</span> 踩过的坑</h2>
+    <ul class="log">
+      <li><time>①</time><span>Keil MDK 5.43 <strong>只有 AC6，没有 AC5</strong>。工程要选 AC6；标准选默认，<strong>绝不能选 C90</strong>（<code>core_cm3.h</code> 用了 inline，26 个文件全崩在同一个头文件）。</span></li>
+      <li><time>②</time><span>标准库 3.5.0 <strong>不能配 CMSIS 6</strong>：<code>misc.c</code> 会报 <code>no member named 'IP' in 'NVIC_Type'</code>。必须用 3.5.0 自带的旧 <code>core_cm3.h</code>。</span></li>
+      <li><time>③</time><span>命令行编译要同时定义 <code>USE_STDPERIPH_DRIVER</code> 和 <code>STM32F10X_MD</code>，少一个就 26 个文件全报 <em>Please select first the target STM32F10x device</em>。</span></li>
+      <li><time>④</time><span>C8T6 的下载算法是 <code>Flash/STM32F10x_128.FLM</code>（0x08000000 / 0x10000）。别按命名规律写 <code>64.FLM</code>——器件包里没有那个。</span></li>
+      <li><time>⑤</time><span>江协原版模板是 <strong>AC5 工程</strong>。用 AC6 打开要先切编译器、再移除 <code>core_cm3.c</code>，否则报 <em>non-ASM statement in naked function</em>。</span></li>
+      <li><time>⑥</time><span>寄存器名是 <code>GPIOA-&gt;ODR</code>，不是 <code>DDR</code>。O 和 D 在小屏幕上很容易看混。</span></li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2><span class="num">04</span> 说明</h2>
+    <p>这些只覆盖大一上入门阶段，不一定全，也可能有错。发现问题的欢迎在 GitHub 提 issue。</p>
+    <ul class="links">
+      <li><a href="https://github.com/Talk1ng666/Talk1ng666.github.io/issues" target="_blank" rel="noopener">提 issue</a></li>
+      <li><a href="index.html#contact">其他联系方式</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 田奥林 · 纯 HTML/CSS，托管在 GitHub Pages</p>
+</footer>
+
+<script src="assets/bg.js?v=5" defer></script>
+<script src="assets/site.js?v=5" defer></script>
+
+</body>
+</html>
