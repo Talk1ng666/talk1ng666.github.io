@@ -51,21 +51,6 @@ body::after {
   backdrop-filter: blur(14px) saturate(140%);
 }
 
-/* ---------- 渐变文字流动 ---------- */
-.hero h1 .accent {
-  background-image: linear-gradient(96deg, var(--accent), var(--accent-2), var(--accent));
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradientShift 9s ease-in-out infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
 /* ---------- 按钮扫光 ---------- */
 .btn {
   position: relative;
@@ -224,20 +209,6 @@ body::after {
   opacity: 0;
   transition: opacity .5s ease .25s;
 }
-
-/* ---------- 动态背景层 ---------- */
-#bg {
-  position: fixed;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
-
-body::after { z-index: 1; }
-.nav, main, footer { z-index: 2; }
 
 /* ---------- 光标：全站箭头，只有可点的才变手型 ---------- */
 html,
