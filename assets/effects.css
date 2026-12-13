@@ -379,20 +379,6 @@ body::after {
   color: transparent;
 }
 
-  filter: drop-shadow(0 10px 24px rgba(15, 23, 42, .22));
-}
-
-  background: rgba(255, 255, 255, .98);
-  border-color: var(--line);
-  color: var(--fg);
-  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, .35);
-}
-
-  background: rgba(255, 255, 255, .95);
-  border-color: var(--line);
-  color: var(--fg-dim);
-}
-
 .tl-item.done::before {
   box-shadow: 0 0 0 4px rgba(13, 148, 136, .16);
 }
