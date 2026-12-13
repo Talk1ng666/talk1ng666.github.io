@@ -115,8 +115,64 @@
     </div>
   </section>
 
+  <section id="code" class="section">
+    <h2><span class="num">03</span> 代码对照</h2>
+    <p class="section-intro">点亮同一颗 PC13，两套写法。标准库把寄存器操作包成了函数，寄存器版把包装拆开——同一件事，两种语言。</p>
+
+    <div class="lang-switch" role="tablist" aria-label="代码写法切换">
+      <button class="lang-btn is-on" type="button" data-lang="std" role="tab" aria-selected="true">标准库</button>
+      <button class="lang-btn" type="button" data-lang="reg" role="tab" aria-selected="false">寄存器</button>
+    </div>
+
+    <div class="code-pane" data-pane="std">
+      <div class="code-top"><span>main.c · StdPeriph 3.5.0</span><span>8 行</span></div>
+      <ol class="code-list">
+        <li><code>RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOC, ENABLE);</code><span class="code-note">开 GPIOC 时钟</span></li>
+        <li><code>&nbsp;</code></li>
+        <li><code>GPIO_InitTypeDef GPIO_InitStructure;</code><span class="code-note">一张配置表</span></li>
+        <li><code>GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_13;</code><span class="code-note">只动 PC13</span></li>
+        <li><code>GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_Out_PP;</code><span class="code-note">推挽输出</span></li>
+        <li><code>GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;</code><span class="code-note">50 MHz</span></li>
+        <li><code>GPIO_Init(GPIOC, &amp;GPIO_InitStructure);</code><span class="code-note">函数里逐个写寄存器</span></li>
+        <li><code>GPIO_ResetBits(GPIOC, GPIO_Pin_13);</code><span class="code-note">输出低电平，灯亮</span></li>
+      </ol>
+    </div>
+
+    <div class="code-pane" data-pane="reg" hidden>
+      <div class="code-top"><span>main.c · 01_LED（实际跑通的版本）</span><span>10 行</span></div>
+      <ol class="code-list">
+        <li><code>#include "stm32f10x.h"</code></li>
+        <li><code>&nbsp;</code></li>
+        <li><code>int main(void)</code></li>
+        <li><code>{</code></li>
+        <li><code>    RCC-&gt;APB2ENR |= <b class="hex">0x00000010</b>;</code><span class="code-note">bit4 = IOPCEN，开时钟</span></li>
+        <li><code>    GPIOC-&gt;CRH   &amp;= <b class="hex">0xFF0FFFFF</b>;</code><span class="code-note">先清掉 PC13 那 4 位</span></li>
+        <li><code>    GPIOC-&gt;CRH   |= <b class="hex">0x00300000</b>;</code><span class="code-note">写进 0011</span></li>
+        <li><code>    GPIOC-&gt;ODR   &amp;= ~<b class="hex">0x00002000</b>;</code><span class="code-note">bit13 清 0，输出低</span></li>
+        <li><code>    while (1) { }</code></li>
+        <li><code>}</code></li>
+      </ol>
+    </div>
+
+    <div class="bitmap" data-pane="reg" hidden>
+      <p class="bitmap-cap">GPIOC-&gt;CRH 每根引脚占 4 位。PC13 占 20–23 位，<b class="hex">0x00300000</b> 就是把这 4 位写成 0011：</p>
+      <div class="bits">
+        <div class="bit"><span>23</span><span class="bit-name">CNF13[1]</span><b>0</b></div>
+        <div class="bit"><span>22</span><span class="bit-name">CNF13[0]</span><b>0</b></div>
+        <div class="bit is-hot"><span>21</span><span class="bit-name">MODE13[1]</span><b>1</b></div>
+        <div class="bit is-hot"><span>20</span><span class="bit-name">MODE13[0]</span><b>1</b></div>
+      </div>
+      <div class="bit-legend">
+        <span><em>CNF = 00</em> 通用推挽输出</span>
+        <span><em>MODE = 11</em> 输出模式，最大 50 MHz</span>
+      </div>
+    </div>
+
+    <p class="takeaway">标准库里 <b>GPIO_Init()</b> 干的事，就是这两行 <b>&amp;=</b> 和 <b>|=</b>。看懂寄存器版，标准库就不再是黑箱。</p>
+  </section>
+
   <section id="stats" class="section">
-    <h2><span class="num">03</span> 已完成</h2>
+    <h2><span class="num">04</span> 已完成</h2>
     <div class="stats">
       <div class="stat">
         <span class="stat-num" data-count="68">68</span><span class="stat-unit">个</span>
@@ -139,7 +195,7 @@
   </section>
 
   <section id="notes" class="section">
-    <h2><span class="num">04</span> 进度</h2>
+    <h2><span class="num">05</span> 进度</h2>
     <ul class="log">
       <li><time>2026.12</time><span>开始用 Notion 记录每天做了什么、卡在哪，方便回头查。</span></li>
       <li><time>2026.11</time><span>完成 STM32 点灯和按键输入；C 语言（含数据结构）考核通过。</span></li>
@@ -148,7 +204,7 @@
   </section>
 
   <section id="contact" class="section">
-    <h2><span class="num">05</span> 联系</h2>
+    <h2><span class="num">06</span> 联系</h2>
     <p>想聊嵌入式、电赛，或者交换学习资料，下面哪个入口都行。</p>
     <ul class="links">
       <li><a href="https://github.com/Talk1ng666" target="_blank" rel="noopener">GitHub · Talk1ng666</a></li>

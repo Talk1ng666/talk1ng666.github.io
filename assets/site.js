@@ -245,4 +245,25 @@
       dateEl.textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · ' + days[now.getDay()];
     }
   }
+
+  /* ---------- 代码对照切换 ---------- */
+  var langBtns = document.querySelectorAll('.lang-btn');
+  if (langBtns.length) {
+    var panes = document.querySelectorAll('.code-pane, .bitmap');
+    var pick = function (lang) {
+      langBtns.forEach(function (b) {
+        var on = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panes.forEach(function (p) {
+        p.hidden = p.getAttribute('data-pane') !== lang;
+      });
+    };
+    langBtns.forEach(function (b) {
+      b.addEventListener('click', function () { pick(b.getAttribute('data-lang')); });
+    });
+    pick('std');
+  }
+
 })();
