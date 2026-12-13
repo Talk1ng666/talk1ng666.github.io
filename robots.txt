@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://talk1ng666.github.io/sitemap.xml
